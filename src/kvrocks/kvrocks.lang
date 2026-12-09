@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Apache Kvrocks TOS 7 Docker application.
+# File name MUST be: kvrocks.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks 是运行在您的 TerraMaster NAS 单个容器中的持久化键值数据库，使用 RocksDB 作为存储引擎，并与 Redis 协议兼容。基于官方 apache/kvrocks Docker Hub 容器镜像打包（Apache-2.0）。数据保存在应用数据文件夹中，无需外部数据库；首次启动时会在该文件夹中创建一个最小的 kvrocks.conf。它没有网页界面：应用程序通过 Redis 客户端连接。首次启动时会生成随机密码并保存为应用数据文件夹中的 .password（requirepass）；请使用该密码通过 AUTH 连接，并妥善保管该文件。并非支持 Redis 的全部功能。协议未加密，请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 65 MB。"
+
+[zh-hk]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks 是運行在您的 TerraMaster NAS 單個容器中的持久化鍵值資料庫，使用 RocksDB 作為儲存引擎，並與 Redis 協定相容。基於官方 apache/kvrocks Docker Hub 容器映像打包（Apache-2.0）。資料保存在應用程式資料夾中，無需外部資料庫；首次啟動時會在該資料夾中建立一個最小的 kvrocks.conf。它沒有網頁介面：應用程式透過 Redis 客戶端連接。首次啟動時會產生隨機密碼並儲存為應用程式資料夾中的 .password（requirepass）；請使用該密碼透過 AUTH 連接，並妥善保管該檔案。並非支援 Redis 的全部功能。協定未加密，請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 65 MB。"
+
+[en-us]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks is a persistent key/value database using RocksDB as storage engine, compatible with the Redis protocol, in a single container on your TerraMaster NAS. Packaged from the official apache/kvrocks Docker Hub container image (Apache-2.0). Data is stored in the app data folder; no external database is needed, and a minimal kvrocks.conf is created there on first start. There is no web interface: applications connect with a Redis client. On first start a random password is generated and saved as .password in the app data folder (requirepass); connect with AUTH using that password and keep the file private. Not every Redis feature is supported. The protocol is unencrypted, so use it only on a trusted LAN and never expose it to the internet. First download about 65 MB."
+
+[ko-kr]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks는 TerraMaster NAS의 단일 컨테이너에서 실행되는 영속 키/값 데이터베이스로, RocksDB를 스토리지 엔진으로 사용하며 Redis 프로토콜과 호환됩니다. 공식 apache/kvrocks Docker Hub 컨테이너 이미지(Apache-2.0)로 패키징되었습니다. 데이터는 앱 데이터 폴더에 저장되며 외부 데이터베이스가 필요 없고, 첫 시작 시 그 폴더에 최소한의 kvrocks.conf가 생성됩니다. 웹 인터페이스는 없습니다. 애플리케이션은 Redis 클라이언트로 연결합니다. 첫 시작 시 무작위 비밀번호가 생성되어 앱 데이터 폴더의 .password(requirepass)에 저장됩니다. 그 비밀번호로 AUTH를 사용해 연결하고 파일을 비공개로 유지하십시오. Redis의 모든 기능을 지원하지는 않습니다. 프로토콜이 암호화되지 않으므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드 약 65 MB."
+
+[ja-jp]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks は、TerraMaster NAS 上の単一コンテナで動作する、RocksDB をストレージエンジンとし Redis プロトコルと互換性のある永続キーバリューデータベースです。公式 apache/kvrocks Docker Hub コンテナイメージ（Apache-2.0）からパッケージングされています。データはアプリのデータフォルダに保存され、外部データベースは不要で、初回起動時にそのフォルダへ最小限の kvrocks.conf が作成されます。Web インターフェースはありません。アプリケーションは Redis クライアントで接続します。初回起動時にランダムなパスワードが生成され、アプリのデータフォルダの .password（requirepass）に保存されます。そのパスワードで AUTH を使って接続し、ファイルは非公開に保ってください。Redis の全機能に対応しているわけではありません。プロトコルは暗号化されないため、信頼できる LAN でのみ使用し、インターネットには決して公開しないでください。初回ダウンロードは約 65 MB です。"
+
+[de-de]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks ist eine persistente Key/Value-Datenbank mit RocksDB als Speicher-Engine, kompatibel mit dem Redis-Protokoll, in einem einzigen Container auf Ihrem TerraMaster NAS. Paketiert aus dem offiziellen apache/kvrocks-Docker-Hub-Container-Image (Apache-2.0). Die Daten liegen im App-Datenordner; keine externe Datenbank nötig, und beim ersten Start wird dort eine minimale kvrocks.conf erstellt. Es gibt keine Weboberfläche: Anwendungen verbinden sich mit einem Redis-Client. Beim ersten Start wird ein zufälliges Passwort erzeugt und als .password im App-Datenordner gespeichert (requirepass); verbinden Sie sich per AUTH mit diesem Passwort und halten Sie die Datei privat. Nicht alle Redis-Funktionen werden unterstützt. Das Protokoll ist unverschlüsselt, verwenden Sie es daher nur in einem vertrauenswürdigen LAN und stellen Sie es niemals ins Internet. Erster Download ca. 65 MB."
+
+[fr-fr]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks est une base de données clé/valeur persistante utilisant RocksDB comme moteur de stockage, compatible avec le protocole Redis, dans un seul conteneur sur votre NAS TerraMaster. Empaqueté à partir de l'image de conteneur officielle apache/kvrocks de Docker Hub (Apache-2.0). Les données sont stockées dans le dossier de données de l'application ; aucune base de données externe n'est requise, et un kvrocks.conf minimal y est créé au premier démarrage. Il n'y a pas d'interface web : les applications se connectent avec un client Redis. Au premier démarrage, un mot de passe aléatoire est généré et enregistré sous .password dans le dossier de données de l'application (requirepass) ; connectez-vous avec AUTH en utilisant ce mot de passe et gardez le fichier privé. Toutes les fonctions de Redis ne sont pas prises en charge. Le protocole n'est pas chiffré, utilisez-le donc uniquement sur un réseau local de confiance et ne l'exposez jamais à Internet. Premier téléchargement d'environ 65 Mo."
+
+[it-it]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks è un database chiave/valore persistente che usa RocksDB come motore di storage, compatibile con il protocollo Redis, in un singolo container sul tuo NAS TerraMaster. Pacchettizzato dall'immagine container ufficiale apache/kvrocks di Docker Hub (Apache-2.0). I dati sono salvati nella cartella dati dell'app; non serve alcun database esterno e al primo avvio vi viene creato un kvrocks.conf minimo. Non c'è un'interfaccia web: le applicazioni si collegano con un client Redis. Al primo avvio viene generata una password casuale e salvata come .password nella cartella dati dell'app (requirepass); collegati con AUTH usando quella password e mantieni il file privato. Non tutte le funzionalità di Redis sono supportate. Il protocollo non è cifrato, quindi usalo solo su una LAN fidata e non esporlo mai a Internet. Primo download circa 65 MB."
+
+[es-es]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks es una base de datos clave/valor persistente que usa RocksDB como motor de almacenamiento, compatible con el protocolo Redis, en un único contenedor en su NAS TerraMaster. Empaquetado desde la imagen de contenedor oficial apache/kvrocks de Docker Hub (Apache-2.0). Los datos se guardan en la carpeta de datos de la aplicación; no se necesita ninguna base de datos externa y en el primer inicio se crea allí un kvrocks.conf mínimo. No hay interfaz web: las aplicaciones se conectan con un cliente Redis. En el primer inicio se genera una contraseña aleatoria y se guarda como .password en la carpeta de datos de la aplicación (requirepass); conéctese con AUTH usando esa contraseña y mantenga el archivo privado. No se admiten todas las funciones de Redis. El protocolo no está cifrado, así que úselo solo en una LAN de confianza y nunca lo exponga a Internet. Primera descarga de unos 65 MB."
+
+[hu-hu]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Az Apache Kvrocks perzisztens kulcs/érték adatbázis, amely a RocksDB-t használja tárolómotorként, kompatibilis a Redis protokollal, egyetlen konténerben a TerraMaster NAS-on. A hivatalos apache/kvrocks Docker Hub konténerképből csomagolva (Apache-2.0). Az adatok az alkalmazás adatkönyvtárában tárolódnak; nincs szükség külső adatbázisra, és az első indításkor ott egy minimális kvrocks.conf jön létre. Nincs webes felület: az alkalmazások Redis klienssel csatlakoznak. Az első indításkor véletlen jelszó generálódik, és .password néven mentődik az alkalmazás adatkönyvtárába (requirepass); ezzel a jelszóval csatlakozzon AUTH segítségével, és tartsa a fájlt privátként. Nem minden Redis funkció támogatott. A protokoll titkosítatlan, ezért csak megbízható LAN-on használja, és soha ne tegye ki az internetre. Első letöltés kb. 65 MB."
+
+[pl-pl]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks to trwała baza danych klucz/wartość używająca RocksDB jako silnika przechowywania, zgodna z protokołem Redis, w jednym kontenerze na NAS TerraMaster. Spakowana z oficjalnego obrazu kontenera apache/kvrocks z Docker Hub (Apache-2.0). Dane są przechowywane w folderze danych aplikacji; zewnętrzna baza danych nie jest potrzebna, a przy pierwszym uruchomieniu tworzony jest tam minimalny kvrocks.conf. Nie ma interfejsu webowego: aplikacje łączą się klientem Redis. Przy pierwszym uruchomieniu generowane jest losowe hasło i zapisywane jako .password w folderze danych aplikacji (requirepass); połącz się przez AUTH przy użyciu tego hasła i zachowaj plik jako prywatny. Nie wszystkie funkcje Redis są obsługiwane. Protokół nie jest szyfrowany, więc używaj go tylko w zaufanej sieci LAN i nigdy nie wystawiaj do internetu. Pierwsze pobranie ok. 65 MB."
+
+[tr-tr]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan, depolama motoru olarak RocksDB kullanan ve Redis protokolüyle uyumlu kalıcı bir anahtar/değer veritabanıdır. Resmi apache/kvrocks Docker Hub kapsayıcı görüntüsünden paketlenmiştir (Apache-2.0). Veriler uygulama veri klasöründe saklanır; harici veritabanı gerekmez ve ilk başlatmada orada en küçük bir kvrocks.conf oluşturulur. Web arayüzü yoktur: uygulamalar bir Redis istemcisiyle bağlanır. İlk başlatmada rastgele bir parola üretilir ve uygulama veri klasöründe .password olarak kaydedilir (requirepass); bu parolayla AUTH kullanarak bağlanın ve dosyayı gizli tutun. Redis'in her özelliği desteklenmez. Protokol şifreli değildir, bu yüzden yalnızca güvenilir bir LAN'da kullanın ve asla internete açmayın. İlk indirme yaklaşık 65 MB."
+
+[ru-ru]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks — это постоянная база данных ключ/значение, использующая RocksDB в качестве движка хранения и совместимая с протоколом Redis, в одном контейнере на вашем NAS TerraMaster. Упаковано из официального образа контейнера apache/kvrocks с Docker Hub (Apache-2.0). Данные хранятся в папке данных приложения; внешняя база данных не нужна, а при первом запуске там создаётся минимальный kvrocks.conf. Веб-интерфейса нет: приложения подключаются клиентом Redis. При первом запуске генерируется случайный пароль и сохраняется как .password в папке данных приложения (requirepass); подключайтесь через AUTH с этим паролем и держите файл в тайне. Поддерживаются не все функции Redis. Протокол не шифруется, поэтому используйте его только в доверенной локальной сети и никогда не открывайте в интернет. Первая загрузка около 65 МБ."
+
+[pt-pt]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "O Apache Kvrocks é uma base de dados chave/valor persistente que usa o RocksDB como motor de armazenamento, compatível com o protocolo Redis, num único contentor no seu NAS TerraMaster. Empacotado a partir da imagem de contentor oficial apache/kvrocks do Docker Hub (Apache-2.0). Os dados são guardados na pasta de dados da aplicação; não é necessária nenhuma base de dados externa e, no primeiro arranque, é criado lá um kvrocks.conf mínimo. Não há interface web: as aplicações ligam-se com um cliente Redis. No primeiro arranque é gerada uma palavra-passe aleatória e guardada como .password na pasta de dados da aplicação (requirepass); ligue-se com AUTH usando essa palavra-passe e mantenha o ficheiro privado. Nem todas as funcionalidades do Redis são suportadas. O protocolo não é cifrado, por isso use-o apenas numa LAN de confiança e nunca o exponha à Internet. Primeira transferência de cerca de 65 MB."
+
+[cs-cz]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks je perzistentní databáze klíč/hodnota používající RocksDB jako úložný engine, kompatibilní s protokolem Redis, v jediném kontejneru na vašem NAS TerraMaster. Zabalené z oficiálního obrazu kontejneru apache/kvrocks z Docker Hub (Apache-2.0). Data jsou uložena ve složce dat aplikace; externí databáze není potřeba a při prvním spuštění se tam vytvoří minimální kvrocks.conf. Webové rozhraní neexistuje: aplikace se připojují klientem Redis. Při prvním spuštění se vygeneruje náhodné heslo a uloží se jako .password ve složce dat aplikace (requirepass); připojte se pomocí AUTH s tímto heslem a soubor udržujte v soukromí. Ne všechny funkce Redis jsou podporovány. Protokol není šifrovaný, proto jej používejte pouze v důvěryhodné síti LAN a nikdy jej nevystavujte internetu. První stažení asi 65 MB."
+
+[da-dk]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks er en persistent nøgle/værdi-database, der bruger RocksDB som lagermotor, kompatibel med Redis-protokollen, i en enkelt container på din TerraMaster NAS. Pakket fra det officielle apache/kvrocks Docker Hub-containerimage (Apache-2.0). Data gemmes i appens datamappe; der er ikke brug for en ekstern database, og ved første start oprettes en minimal kvrocks.conf der. Der er ingen webgrænseflade: programmer forbinder med en Redis-klient. Ved første start genereres en tilfældig adgangskode og gemmes som .password i appens datamappe (requirepass); forbind med AUTH ved hjælp af den adgangskode, og hold filen privat. Ikke alle Redis-funktioner understøttes. Protokollen er ukrypteret, så brug den kun på et betroet LAN, og udstil den aldrig på internettet. Første download ca. 65 MB."
+
+[nl-nl]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks is een persistente sleutel/waarde-database die RocksDB als opslagengine gebruikt, compatibel met het Redis-protocol, in één container op uw TerraMaster NAS. Verpakt uit de officiële apache/kvrocks Docker Hub-containerimage (Apache-2.0). Gegevens worden opgeslagen in de gegevensmap van de app; er is geen externe database nodig en bij de eerste start wordt daar een minimale kvrocks.conf aangemaakt. Er is geen webinterface: toepassingen verbinden met een Redis-client. Bij de eerste start wordt een willekeurig wachtwoord gegenereerd en opgeslagen als .password in de gegevensmap van de app (requirepass); verbind met AUTH met dat wachtwoord en houd het bestand privé. Niet elke Redis-functie wordt ondersteund. Het protocol is onversleuteld, gebruik het dus alleen op een vertrouwd LAN en stel het nooit bloot aan internet. Eerste download ongeveer 65 MB."
+
+[nb-no]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks er en persistent nøkkel/verdi-database som bruker RocksDB som lagringsmotor, kompatibel med Redis-protokollen, i én container på TerraMaster NAS-en din. Pakket fra det offisielle apache/kvrocks Docker Hub-containerbildet (Apache-2.0). Data lagres i appens datamappe; ingen ekstern database er nødvendig, og ved første oppstart opprettes en minimal kvrocks.conf der. Det finnes ikke noe webgrensesnitt: programmer kobler til med en Redis-klient. Ved første oppstart genereres et tilfeldig passord og lagres som .password i appens datamappe (requirepass); koble til med AUTH med det passordet og hold filen privat. Ikke alle Redis-funksjoner støttes. Protokollen er ukryptert, så bruk den bare på et pålitelig LAN og eksponer den aldri for internett. Første nedlasting ca. 65 MB."
+
+[sv-se]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks är en persistent nyckel/värde-databas som använder RocksDB som lagringsmotor, kompatibel med Redis-protokollet, i en enda container på din TerraMaster NAS. Paketerad från den officiella apache/kvrocks Docker Hub-containerbilden (Apache-2.0). Data lagras i appens datamapp; ingen extern databas behövs, och vid första start skapas en minimal kvrocks.conf där. Det finns inget webbgränssnitt: program ansluter med en Redis-klient. Vid första start genereras ett slumpmässigt lösenord och sparas som .password i appens datamapp (requirepass); anslut med AUTH med det lösenordet och håll filen privat. Alla Redis-funktioner stöds inte. Protokollet är okrypterat, så använd det bara på ett pålitligt LAN och exponera det aldrig mot internet. Första nedladdning ca 65 MB."
+
+[el-gr]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Το Apache Kvrocks είναι μια μόνιμη βάση δεδομένων κλειδιού/τιμής που χρησιμοποιεί το RocksDB ως μηχανή αποθήκευσης, συμβατή με το πρωτόκολλο Redis, σε ένα μόνο κοντέινερ στο TerraMaster NAS σας. Συσκευασμένο από την επίσημη εικόνα κοντέινερ apache/kvrocks του Docker Hub (Apache-2.0). Τα δεδομένα αποθηκεύονται στον φάκελο δεδομένων της εφαρμογής· δεν χρειάζεται εξωτερική βάση δεδομένων και κατά την πρώτη εκκίνηση δημιουργείται εκεί ένα ελάχιστο kvrocks.conf. Δεν υπάρχει διεπαφή ιστού: οι εφαρμογές συνδέονται με πελάτη Redis. Κατά την πρώτη εκκίνηση δημιουργείται τυχαίος κωδικός πρόσβασης και αποθηκεύεται ως .password στον φάκελο δεδομένων της εφαρμογής (requirepass)· συνδεθείτε με AUTH χρησιμοποιώντας αυτόν τον κωδικό και κρατήστε το αρχείο ιδιωτικό. Δεν υποστηρίζονται όλες οι λειτουργίες του Redis. Το πρωτόκολλο δεν είναι κρυπτογραφημένο, οπότε χρησιμοποιήστε το μόνο σε αξιόπιστο LAN και μην το εκθέσετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 65 MB."
+
+[ro-ro]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks este o bază de date cheie/valoare persistentă care folosește RocksDB ca motor de stocare, compatibilă cu protocolul Redis, într-un singur container pe NAS-ul dvs. TerraMaster. Împachetat din imaginea oficială de container apache/kvrocks de pe Docker Hub (Apache-2.0). Datele sunt stocate în folderul de date al aplicației; nu este necesară o bază de date externă, iar la prima pornire se creează acolo un kvrocks.conf minim. Nu există interfață web: aplicațiile se conectează cu un client Redis. La prima pornire se generează o parolă aleatorie și se salvează ca .password în folderul de date al aplicației (requirepass); conectați-vă cu AUTH folosind acea parolă și păstrați fișierul privat. Nu toate funcțiile Redis sunt acceptate. Protocolul nu este criptat, așa că folosiți-l doar într-o rețea LAN de încredere și nu îl expuneți niciodată la internet. Prima descărcare aproximativ 65 MB."
+
+[th-th]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks เป็นฐานข้อมูลคีย์/ค่าแบบถาวรที่ใช้ RocksDB เป็นเอนจินจัดเก็บ เข้ากันได้กับโปรโตคอล Redis ในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ แพ็กเกจจากอิมเมจคอนเทนเนอร์ apache/kvrocks อย่างเป็นทางการบน Docker Hub (Apache-2.0) ข้อมูลถูกเก็บในโฟลเดอร์ข้อมูลของแอป ไม่จำเป็นต้องมีฐานข้อมูลภายนอก และในการเริ่มครั้งแรกจะสร้าง kvrocks.conf ขั้นต่ำไว้ที่นั่น ไม่มีเว็บอินเทอร์เฟซ: แอปพลิเคชันเชื่อมต่อด้วยไคลเอนต์ Redis ในการเริ่มครั้งแรกจะสร้างรหัสผ่านแบบสุ่มและบันทึกเป็น .password ในโฟลเดอร์ข้อมูลของแอป (requirepass) เชื่อมต่อด้วย AUTH โดยใช้รหัสผ่านนั้นและเก็บไฟล์ไว้เป็นส่วนตัว ไม่รองรับฟีเจอร์ Redis ทุกอย่าง โปรโตคอลไม่ได้เข้ารหัส จึงใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น และอย่าเปิดสู่ อินเทอร์เน็ตเด็ดขาด ดาวน์โหลดครั้งแรกประมาณ 65 MB"
+
+[vi-vn]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks là cơ sở dữ liệu khóa/giá trị bền vững dùng RocksDB làm công cụ lưu trữ, tương thích với giao thức Redis, trong một container duy nhất trên NAS TerraMaster của bạn. Đóng gói từ hình ảnh container apache/kvrocks chính thức trên Docker Hub (Apache-2.0). Dữ liệu được lưu trong thư mục dữ liệu của ứng dụng; không cần cơ sở dữ liệu bên ngoài và khi khởi động lần đầu một kvrocks.conf tối thiểu sẽ được tạo ở đó. Không có giao diện web: các ứng dụng kết nối bằng máy khách Redis. Khi khởi động lần đầu, một mật khẩu ngẫu nhiên được tạo và lưu thành .password trong thư mục dữ liệu của ứng dụng (requirepass); hãy kết nối bằng AUTH với mật khẩu đó và giữ tệp ở chế độ riêng tư. Không phải mọi tính năng của Redis đều được hỗ trợ. Giao thức không được mã hóa, vì vậy chỉ dùng trong LAN đáng tin cậy và không bao giờ đưa ra internet. Lần tải đầu tiên khoảng 65 MB."
+
+[id-id]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks adalah basis data kunci/nilai persisten yang menggunakan RocksDB sebagai mesin penyimpanan, kompatibel dengan protokol Redis, dalam satu kontainer di NAS TerraMaster Anda. Dikemas dari image kontainer resmi apache/kvrocks di Docker Hub (Apache-2.0). Data disimpan di folder data aplikasi; tidak diperlukan basis data eksternal, dan pada awal pertama kvrocks.conf minimal dibuat di sana. Tidak ada antarmuka web: aplikasi terhubung dengan klien Redis. Pada awal pertama kata sandi acak dibuat dan disimpan sebagai .password di folder data aplikasi (requirepass); hubungkan dengan AUTH menggunakan kata sandi itu dan jaga berkas tetap pribadi. Tidak semua fitur Redis didukung. Protokol tidak terenkripsi, jadi gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 65 MB."
+
+[ar-sa]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks هي قاعدة بيانات مفتاح/قيمة دائمة تستخدم RocksDB كمحرك تخزين، متوافقة مع بروتوكول Redis، في حاوية واحدة على TerraMaster NAS الخاص بك. مُعبأة من صورة حاوية apache/kvrocks الرسمية على Docker Hub (Apache-2.0). تُحفظ البيانات في مجلد بيانات التطبيق؛ لا حاجة إلى قاعدة بيانات خارجية، وعند أول تشغيل يُنشأ هناك kvrocks.conf بسيط. لا توجد واجهة ويب: تتصل التطبيقات بعميل Redis. عند أول تشغيل تُولّد كلمة مرور عشوائية وتُحفظ باسم .password في مجلد بيانات التطبيق (requirepass)؛ اتصل باستخدام AUTH بتلك كلمة المرور وحافظ على خصوصية الملف. لا تُدعم كل ميزات Redis. البروتوكول غير مشفر، لذا استخدمه فقط على شبكة محلية موثوقة ولا تعرضه أبدًا للإنترنت. التنزيل الأول حوالي 65 MB."
+
+[he-il]
+name = "Apache Kvrocks"
+auth = "__PUBLISHER__"
+descript = "Apache Kvrocks הוא מסד נתונים מתמיד של מפתח/ערך המשתמש ב-RocksDB כמנוע אחסון, תואם לפרוטוקול Redis, במכל יחיד ב-TerraMaster NAS שלך. נארז מתמונת המכל הרשמית apache/kvrocks ב-Docker Hub (Apache-2.0). הנתונים נשמרים בתיקיית הנתונים של האפליקציה; אין צורך במסד נתונים חיצוני, ובהפעלה הראשונה נוצר שם kvrocks.conf מינימלי. אין ממשק אינטרנט: יישומים מתחברים עם לקוח Redis. בהפעלה הראשונה נוצרת סיסמה אקראית ונשמרת כ-.password בתיקיית הנתונים של האפליקציה (requirepass); התחבר עם AUTH באמצעות אותה סיסמה ושמור על קובץ פרטי. לא כל תכונות Redis נתמכות. הפרוטוקול אינו מוצפן, לכן השתמש בו רק ברשת LAN מהימנה ולעולם אל תחשוף אותו לאינטרנט. הורדה ראשונה כ-65 MB."

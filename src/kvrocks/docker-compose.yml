@@ -1,0 +1,90 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Apache Kvrocks image (apache/kvrocks
+    # on Docker Hub; the upstream README's Docker
+    # section runs this image), version-pinned to
+    # 2.13.0 for amd64 and arm64 (verified from the
+    # registry index), not latest. A persistent
+    # key/value database using RocksDB as storage
+    # engine, compatible with the Redis protocol, in
+    # one container. No external database is needed.
+    image: apache/kvrocks:2.13.0
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder is Kvrocks' data
+      # directory (/var/lib/kvrocks, the image's
+      # declared volume): the RocksDB database, the
+      # seeded kvrocks.conf and the generated
+      # .password file live here. Mounting the TOS
+      # data folder keeps the data across restarts
+      # and upgrades; back it up with the rest of
+      # the NAS data. An empty folder is safe: the
+      # entrypoint wrapper below seeds the config
+      # and password on first start (verified live).
+      # Note the image bakes its own kvrocks.conf
+      # into this same directory, so this mount
+      # hides it -- that is why the wrapper seeds a
+      # minimal config instead of relying on it.
+      - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/kvrocks
+    # Redis-protocol port only (6666 inside the
+    # container). There is no web interface:
+    # applications connect with a Redis client and
+    # authenticate with AUTH (see below). No other
+    # port is published, so this is a single-node
+    # deployment (no replication/clustering).
+    ports:
+      - "18190:6666"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # user: "0:0" is DELIBERATE, same shape as
+    # Loki / Prometheus. The image runs as its own
+    # kvrocks user and its entrypoint is the
+    # kvrocks binary itself -- there is no setup
+    # step that chowns /var/lib/kvrocks. A TOS data
+    # folder created root-owned would therefore
+    # make the database unwritable and the
+    # container would fail on first boot. Running
+    # as root only affects file ownership inside
+    # the mounted data folder.
+    user: "0:0"
+    # Kvrocks has no password by default, and
+    # shipping a fixed one would ship a known
+    # credential, so this entrypoint wrapper
+    # replaces the image entrypoint: on first start
+    # it generates a random password, saves it as
+    # .password in the TOS data folder (mode 600)
+    # and seeds a minimal kvrocks.conf there with
+    # that password as requirepass (mode 600); on
+    # later starts both files are reused as-is, so
+    # edits to kvrocks.conf persist. Connect with a
+    # Redis client using AUTH and the .password
+    # value. Keep both files private and backed up
+    # with the data folder: anyone who can read
+    # them has full database access. Then it execs
+    # the kvrocks binary with the same flags the
+    # image entrypoint uses. The protocol is
+    # unencrypted, so use it only on a trusted LAN
+    # and never expose it to the internet (see the
+    # .lang, disclosed in all 26 languages).
+    entrypoint: ["sh", "-c", "mkdir -p /var/lib/kvrocks /var/run/kvrocks; if [ ! -s /var/lib/kvrocks/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /var/lib/kvrocks/.password && chmod 600 /var/lib/kvrocks/.password; fi; if [ ! -s /var/lib/kvrocks/kvrocks.conf ]; then printf '%s\\n' 'port 6666' 'daemonize no' 'workers 8' 'db-name kvrocks.db' 'dir /var/lib/kvrocks' \"requirepass $$(cat /var/lib/kvrocks/.password)\" > /var/lib/kvrocks/kvrocks.conf && chmod 600 /var/lib/kvrocks/kvrocks.conf; fi; exec kvrocks -c /var/lib/kvrocks/kvrocks.conf --dir /var/lib/kvrocks --pidfile /var/run/kvrocks/kvrocks.pid --bind 0.0.0.0"]
+    healthcheck:
+      # The same probe the image itself ships as its
+      # built-in HEALTHCHECK, stated explicitly: an
+      # unauthenticated PING answers NOAUTH once
+      # requirepass is set (PONG without a password),
+      # so either reply proves the server accepts
+      # commands. Verified live: exit 0 against the
+      # running server, exit 1 against a wrong port.
+      test: ["CMD-SHELL", "redis-cli -p 6666 PING | grep -E '(PONG|NOAUTH)' || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18190
+    protocol: http
