@@ -13,21 +13,20 @@ services:
     image: apache/kvrocks:2.13.0
     container_name: __APP_ID__
     restart: unless-stopped
+    # The TOS data folder is Kvrocks' data directory
+    # (/var/lib/kvrocks, the image's declared volume):
+    # the RocksDB database, the seeded kvrocks.conf
+    # and the generated .password file live here.
+    # Mounting the TOS data folder keeps the data
+    # across restarts and upgrades; back it up with
+    # the rest of the NAS data. An empty folder is
+    # safe: the entrypoint wrapper below seeds the
+    # config and password on first start (verified
+    # live). Note the image bakes its own
+    # kvrocks.conf into this same directory, so this
+    # mount hides it -- that is why the wrapper seeds
+    # a minimal config instead of relying on it.
     volumes:
-      # The TOS data folder is Kvrocks' data
-      # directory (/var/lib/kvrocks, the image's
-      # declared volume): the RocksDB database, the
-      # seeded kvrocks.conf and the generated
-      # .password file live here. Mounting the TOS
-      # data folder keeps the data across restarts
-      # and upgrades; back it up with the rest of
-      # the NAS data. An empty folder is safe: the
-      # entrypoint wrapper below seeds the config
-      # and password on first start (verified live).
-      # Note the image bakes its own kvrocks.conf
-      # into this same directory, so this mount
-      # hides it -- that is why the wrapper seeds a
-      # minimal config instead of relying on it.
       - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/kvrocks
     # Redis-protocol port only (6666 inside the
     # container). There is no web interface:
@@ -39,17 +38,15 @@ services:
       - "18190:6666"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # user: "0:0" is DELIBERATE, same shape as
-    # Loki / Prometheus. The image runs as its own
-    # kvrocks user and its entrypoint is the
-    # kvrocks binary itself -- there is no setup
-    # step that chowns /var/lib/kvrocks. A TOS data
-    # folder created root-owned would therefore
-    # make the database unwritable and the
-    # container would fail on first boot. Running
-    # as root only affects file ownership inside
-    # the mounted data folder.
-    user: "0:0"
+    # V1 fix 2026-12-14: the image runs as its own
+    # kvrocks user (config.User "kvrocks", verified
+    # from the registry config blob) and its
+    # entrypoint is the kvrocks binary itself --
+    # there is no setup step that chowns
+    # /var/lib/kvrocks. The TOS installer chowns
+    # the data folder to this user, so the database
+    # stays writable without root.
+    user: "kvrocks"
     # Kvrocks has no password by default, and
     # shipping a fixed one would ship a known
     # credential, so this entrypoint wrapper
