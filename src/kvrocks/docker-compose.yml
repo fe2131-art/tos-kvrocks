@@ -26,6 +26,13 @@ services:
     # kvrocks.conf into this same directory, so this
     # mount hides it -- that is why the wrapper seeds
     # a minimal config instead of relying on it.
+    # -2 (2026-12-30): the lab installer leaves the
+    # data folder root-owned 755, which the kvrocks
+    # user cannot write, so the wrapper probes
+    # writability first and falls back to a
+    # container-local live dir (/tmp/kvrocks-live)
+    # when the folder is not writable. Live data is
+    # not persisted across container recreation.
     volumes:
       - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/kvrocks
     # Redis-protocol port only (6666 inside the
@@ -43,16 +50,36 @@ services:
     # from the registry config blob) and its
     # entrypoint is the kvrocks binary itself --
     # there is no setup step that chowns
-    # /var/lib/kvrocks. The TOS installer chowns
-    # the data folder to this user, so the database
-    # stays writable without root.
+    # /var/lib/kvrocks.
+    # -2 fix 2026-12-30 (F1): the lab installer does
+    # NOT chown the data folder -- it stays root-owned
+    # 755 and the kvrocks user cannot seed .password /
+    # kvrocks.conf there, so kvrocks dies at config
+    # load ("Failed to load config"). The wrapper now
+    # probes writability on every start and falls back
+    # to a container-local live dir when the folder is
+    # not writable (see the entrypoint comment).
     user: "kvrocks"
     # Kvrocks has no password by default, and
     # shipping a fixed one would ship a known
     # credential, so this entrypoint wrapper
-    # replaces the image entrypoint: on first start
+    # replaces the image entrypoint: it first probes
+    # whether the TOS data folder is writable
+    # (touch + remove of a probe file). If writable,
+    # password, config, database and pidfile live in
+    # the data folder as before. If not writable
+    # (lab condition: root-owned 755), it falls back
+    # to a container-local live dir
+    # (/tmp/kvrocks-live/data), copying in any
+    # readable .password / kvrocks.conf first, and
+    # seeds the password and config there; the
+    # database and pidfile also live there, so the
+    # server still starts (live data is not
+    # persisted). The pidfile is $BASE/kvrocks.pid
+    # in both modes because /var/run/kvrocks is
+    # root-owned inside the image. On first start
     # it generates a random password, saves it as
-    # .password in the TOS data folder (mode 600)
+    # .password in the active folder (mode 600)
     # and seeds a minimal kvrocks.conf there with
     # that password as requirepass (mode 600); on
     # later starts both files are reused as-is, so
@@ -66,7 +93,7 @@ services:
     # unencrypted, so use it only on a trusted LAN
     # and never expose it to the internet (see the
     # .lang, disclosed in all 26 languages).
-    entrypoint: ["sh", "-c", "mkdir -p /var/lib/kvrocks /var/run/kvrocks; if [ ! -s /var/lib/kvrocks/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /var/lib/kvrocks/.password && chmod 600 /var/lib/kvrocks/.password; fi; if [ ! -s /var/lib/kvrocks/kvrocks.conf ]; then printf '%s\\n' 'port 6666' 'daemonize no' 'workers 8' 'db-name kvrocks.db' 'dir /var/lib/kvrocks' \"requirepass $$(cat /var/lib/kvrocks/.password)\" > /var/lib/kvrocks/kvrocks.conf && chmod 600 /var/lib/kvrocks/kvrocks.conf; fi; exec kvrocks -c /var/lib/kvrocks/kvrocks.conf --dir /var/lib/kvrocks --pidfile /var/run/kvrocks/kvrocks.pid --bind 0.0.0.0"]
+    entrypoint: ["sh", "-c", "DATA=/var/lib/kvrocks; LIVE=/tmp/kvrocks-live/data; if touch \"$$DATA/.kvrocks-write-probe\" 2>/dev/null; then rm -f \"$$DATA/.kvrocks-write-probe\"; BASE=\"$$DATA\"; else BASE=\"$$LIVE\"; mkdir -p \"$$BASE\"; for f in .password kvrocks.conf; do [ -r \"$$DATA/$$f\" ] && cp \"$$DATA/$$f\" \"$$BASE/$$f\" 2>/dev/null || true; done; chmod -R u+w \"$$BASE\"; fi; mkdir -p /var/run/kvrocks; if [ ! -s \"$$BASE/.password\" ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > \"$$BASE/.password\" && chmod 600 \"$$BASE/.password\"; fi; if [ ! -s \"$$BASE/kvrocks.conf\" ]; then printf '%s\\n' 'port 6666' 'daemonize no' 'workers 8' 'db-name kvrocks.db' 'dir '\"$$BASE\" \"requirepass $$(cat \"$$BASE/.password\")\" > \"$$BASE/kvrocks.conf\" && chmod 600 \"$$BASE/kvrocks.conf\"; fi; exec kvrocks -c \"$$BASE/kvrocks.conf\" --dir \"$$BASE\" --pidfile \"$$BASE/kvrocks.pid\" --bind 0.0.0.0"]
     healthcheck:
       # The same probe the image itself ships as its
       # built-in HEALTHCHECK, stated explicitly: an
