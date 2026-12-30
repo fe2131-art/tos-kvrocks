@@ -1,6 +1,6 @@
 # kvrocks for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 Docker application package for kvrocks 2.13.0-1,
+A TOS 7 Docker application package for kvrocks 2.13.0-2,
 packaged unmodified from the official upstream Docker image.
 Official site: https://kvrocks.apache.org/
 Help / documentation: https://github.com/apache/kvrocks
