@@ -3,7 +3,7 @@
 import gzip, hashlib, io, json, re, tarfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-KEY = 'kvrocks'; APP_ID = 'kvrocks-fe2131art'; VERSION = '2.13.0-1'
+KEY = 'kvrocks'; APP_ID = 'kvrocks-fe2131art'; VERSION = '2.13.0-2'
 HOST_PORT = 18190; PUBLISHER = 'fe2131-art'
 HELP_URL = 'https://github.com/apache/kvrocks'; OFFICIAL_URL = 'https://kvrocks.apache.org/'
 CATEGORY = 'Utilities'
